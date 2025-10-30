@@ -47,69 +47,38 @@ html(lang='en')
                             // to get an API token!
 
                             form#contactForm(data-sb-form-api-token='API_TOKEN')
-                                .form-floating
-                                    input#name.form-control(
-                                        type='text',
-                                        placeholder='Enter your name...',
-                                        data-sb-validations='required'
-                                    )
-                                    label(for='name') Name
-                                    .invalid-feedback(data-sb-feedback='name:required')
-                                        | A name is required.
-                                .form-floating
-                                    input#email.form-control(
-                                        type='email',
-                                        placeholder='Enter your email...',
-                                        data-sb-validations='required,email'
-                                    )
-                                    label(for='email') Email address
-                                    .invalid-feedback(data-sb-feedback='email:required')
-                                        | An email is required.
-                                    .invalid-feedback(data-sb-feedback='email:email')
-                                        | Email is not valid.
-                                .form-floating
-                                    input#phone.form-control(
-                                        type='tel',
-                                        placeholder='Enter your phone number...',
-                                        data-sb-validations='required'
-                                    )
-                                    label(for='phone') Phone Number
-                                    .invalid-feedback(data-sb-feedback='phone:required')
-                                        | A phone number is required.
-                                .form-floating
-                                    textarea#message.form-control(
-                                        placeholder='Enter your message here...',
-                                        style='height: 12rem;',
-                                        data-sb-validations='required'
-                                    )
-                                    label(for='message') Message
-                                    .invalid-feedback(data-sb-feedback='message:required')
-                                        | A message is required.
-
-                                br
-
-                                // Submit success message
-                                //
-                                // This is what your users will see when the form
-                                // has successfully submitted
-
-                                #submitSuccessMessage.d-none
-                                    .text-center.mb-3
-                                        .fw-bolder Form submission successful!
-                                        | To activate this form, sign up at
-                                        br
-                                        a(href='https://startbootstrap.com/solution/contact-forms') https://startbootstrap.com/solution/contact-forms
-
-                                // Submit error message
-                                //
-                                // This is what your users will see when there is
-                                // an error submitting the form
-
-                                #submitErrorMessage.d-none
-                                    .text-center.text-danger.mb-3 Error sending message!
-
+                                .row.mb-3
+                                    .col-md-3.d-flex.align-items-center
+                                        label(for='name' class='form-label mb-0 fw-bold') Name
+                                    .col-md-9
+                                        input#name.form-control(type='text', placeholder='Enter your name...', data-sb-validations='required')
+                                .row.mb-3
+                                    .col-md-3.d-flex.align-items-center
+                                        label(for='email' class='form-label mb-0 fw-bold') Email address
+                                    .col-md-9
+                                        input#email.form-control(type='email', placeholder='Enter your email...', data-sb-validations='required,email')
+                                .row.mb-3
+                                    .col-md-3.d-flex.align-items-center
+                                        label(for='phone' class='form-label mb-0 fw-bold') Phone Number
+                                    .col-md-9
+                                        input#phone.form-control(type='tel', placeholder='Enter your phone number...', data-sb-validations='required')
+                                .row.mb-3
+                                    .col-md-3.d-flex.align-items-center
+                                        label(for='message' class='form-label mb-0 fw-bold') Message
+                                    .col-md-9
+                                        textarea#message.form-control(placeholder='Enter your message here...', style='height: 8rem;', data-sb-validations='required')
+                                .row.mb-3
+                                    .col-md-3.d-flex.align-items-center
+                                        label(class='form-label mb-0 fw-bold') Options
+                                    .col-md-9.d-flex.align-items-center.gap-2
+                                        input#option1.form-check-input(type='radio', name='option', value='option1', checked)
+                                        label.form-check-label(for='option1') Option 1
+                                        input#option2.form-check-input(type='radio', name='option', value='option2')
+                                        label.form-check-label(for='option2') Option 2
                                 // Submit Button
-                                button#submitButton.btn.btn-primary.text-uppercase.disabled(type='submit') Send
+                                .row
+                                    .col-md-12.text-center
+                                        button#submitButton.btn.btn-primary.text-uppercase(type='submit') SEND
 
         include includes/footer.pug
 
